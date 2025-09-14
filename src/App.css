@@ -1,0 +1,398 @@
+/* src/App.css */
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif; /* Elegant serif font for menu */
+  background: linear-gradient(135deg, #f9f7f1, #e1ded7);
+  color: #2e2c2a;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.app-container {
+  max-width: 720px;
+  margin: 60px auto 80px;
+  background: #fffefc;
+  border-radius: 20px;
+  box-shadow:
+    0 8px 15px rgba(0,0,0,0.1),
+    inset 0 0 60px #f8efe6;
+  padding: 40px 36px 60px;
+  border: 1px solid #e7d9c8;
+}
+
+/* Elegant title font for dish & tabs */
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1.5px;
+  color: #3c2f27;
+  margin-bottom: 12px;
+}
+
+/* Tabs styling - pill with glow & subtle 3D effect */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tab-button {
+  background: #fef5e7;
+  border: 2px solid #b5967a;
+  border-radius: 9999px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #6b4c3b;
+  cursor: pointer;
+  box-shadow:
+    0 3px 10px rgba(182, 152, 122, 0.15),
+    inset 0 -4px 8px #fff8e7;
+  transition: all 0.35s ease;
+  user-select: none;
+}
+
+.tab-button:hover {
+  box-shadow:
+    0 6px 15px rgba(182, 152, 122, 0.3),
+    inset 0 -6px 10px #fffbe0;
+  color: #4e3b27;
+}
+
+.tab-button.selected {
+  background: linear-gradient(135deg, #d8baa8 0%, #e4d4c8 100%);
+  border-color: #9b7a62;
+  color: #423228;
+  box-shadow:
+    0 0 18px 3px #cbb191aa,
+    inset 0 -8px 15px #f4eee6;
+  position: relative;
+  font-size: 1.15rem;
+}
+
+/* Search bar with soft shadow and elegant rounded corners */
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  border-radius: 20px;
+  border: 2px solid #c9b19b;
+  box-shadow: 0 4px 12px rgba(201, 177, 155, 0.16);
+  margin-bottom: 36px;
+  font-family: 'Merriweather', serif;
+  color: #5a4232;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-input::placeholder {
+  font-style: italic;
+  color: #a2927a;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #94775b;
+  box-shadow: 0 6px 20px rgba(164, 127, 94, 0.4);
+}
+
+/* Filters container */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 48px;
+}
+
+.filter-label {
+  font-family: 'Merriweather', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #6a4f3a;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-label input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #9b7a62;
+}
+
+/* Dish card as elegant recipe card */
+.dish-card {
+  background: #fff9f5;
+  border-radius: 22px;
+  padding: 24px 28px;
+  box-shadow:
+    0 6px 20px rgba(182, 152, 122, 0.25),
+    inset 0 0 12px #faede4;
+  display: flex;
+  gap: 22px;
+  margin-bottom: 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-items: center;
+}
+
+.dish-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 10px 30px rgba(182, 152, 122, 0.35),
+    inset 0 0 18px #fbe9db;
+}
+
+.dish-card.selected {
+  border: 2px solid #b78b60;
+  box-shadow:
+    0 12px 35px rgba(183, 139, 96, 0.6),
+    inset 0 0 25px #f9e6d5;
+  background: linear-gradient(135deg, #f6e9dc 0%, #fffaf5 100%);
+}
+
+
+.dish-image {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 18px;
+  background: #f3e9df;
+  box-shadow:
+    inset 0 0 12px #eedfd1,
+    0 4px 12px rgba(0,0,0,0.04);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #c8b2a3;
+  font-style: italic;
+  font-size: 0.95rem;
+  overflow: hidden;
+}
+
+.dish-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+
+.dish-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dish-name {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 1.7rem;
+  color: #4b3a29;
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+}
+
+
+.dish-description {
+  font-family: 'Merriweather', serif;
+  font-style: italic;
+  color: #7a6450;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  letter-spacing: 0.3px;
+}
+
+.dish-actions {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.button-add-remove {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: #b87b4c;
+  color: #fff9f2;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 3px 15px rgba(184, 123, 76, 0.6);
+  user-select: none;
+}
+
+.button-add-remove:hover {
+  background: #a46a31;
+  box-shadow: 0 5px 20px rgba(164, 106, 49, 0.8);
+}
+
+
+.button-ingredient {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  background: transparent;
+  border: none;
+  color: #6b4c3b;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.button-ingredient:hover {
+  color: #3b2616;
+}
+
+/* Summary area */
+.summary {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 3px solid #bda892;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #4a3a28;
+}
+
+/* Continue button large and luxurious */
+.button-continue {
+  background: #b87b4c;
+  color: #fff9f2;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 48px;
+  font-weight: 900;
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(184,123,76,0.65);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.button-continue:hover {
+  background: #9f6632;
+  box-shadow: 0 8px 36px rgba(159, 102, 50, 0.85);
+}
+
+/* Ingredient detail page */
+.ingredient-page {
+  max-width: 720px;
+  margin: 80px auto;
+  background: #fffdfb;
+  border-radius: 26px;
+  padding: 48px 50px;
+  box-shadow:
+    0 8px 38px rgba(0,0,0,0.15),
+    inset 0 0 80px #fbf2e9;
+  font-family: 'Playfair Display', serif;
+  color: #452f1f;
+}
+
+.ingredient-page h1 {
+  font-weight: 900;
+  font-size: 2.6rem;
+  letter-spacing: 1.2px;
+  margin-bottom: 20px;
+}
+
+.ingredient-page p.description {
+  font-style: italic;
+  color: #7a6247;
+  font-size: 1.25rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.ingredient-list {
+  list-style: none;
+  padding-left: 0;
+  font-family: 'Merriweather', serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #5a4532;
+  border-top: 2px solid #bda892;
+}
+
+.ingredient-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid #f0e4d0;
+}
+
+/* Back button stylized */
+.back-button {
+  background: transparent;
+  border: none;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: #7a6247;
+  margin-bottom: 42px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  user-select: none;
+  transition: color 0.3s ease;
+}
+
+.back-button:hover {
+  color: #452f1f;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .app-container {
+    margin: 30px 12px 60px;
+    padding: 30px 20px 50px;
+  }
+
+  .dish-card {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .dish-image {
+    width: 100%;
+    height: 220px;
+    border-radius: 22px;
+  }
+
+  .dish-actions {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .tabs {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tab-button {
+    min-width: auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  .search-input {
+    font-size: 1.2rem;
+  }
+}
